@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLIMATRON | Global Intelligence</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+
+<body>
+<header class="topbar">
+    <div class="brand">CLIMA<span>TRON</span></div>
+    <div class="status"><span class="status-dot"></span> INTELLIGENCE SYSTEM</div>
+</header>
+
+<main class="container">
+    <section class="hero">
+        <p class="eyebrow">GLOBAL ENVIRONMENTAL INTELLIGENCE</p>
+        <h1>Earth Monitoring <span>Network</span></h1>
+        <p>Weather, atmosphere and seismic activity in one dashboard.</p>
+    </section>
+
+    <section class="panel">
+        <h2>Location Monitoring</h2>
+        <div class="search-row">
+            <input id="locationSearch" placeholder="Search city, town or country">
+            <button onclick="searchLocation()">Search</button>
+            <button class="secondary" onclick="useMyLocation()">Use GPS</button>
+        </div>
+        <div id="searchResults"></div>
+        <p id="selectedLocation">Select a location to begin.</p>
+        <p id="errorMessage" class="error"></p>
+    </section>
+
+    <section class="section-heading">
+        <p class="eyebrow">01 / ATMOSPHERE</p>
+        <h2>Weather Intelligence</h2>
+    </section>
+
+    <section class="grid">
+        <article class="metric">
+            <span>Temperature</span>
+            <strong id="temperature">--</strong>
+        </article>
+        <article class="metric">
+            <span>Feels Like</span>
+            <strong id="feelsLike">--</strong>
+        </article>
+        <article class="metric">
+            <span>Humidity</span>
+            <strong id="humidity">--</strong>
+        </article>
+        <article class="metric">
+            <span>Wind Speed</span>
+            <strong id="wind">--</strong>
+        </article>
+        <article class="metric">
+            <span>Wind Direction</span>
+            <strong id="windDirection">--</strong>
+        </article>
+        <article class="metric">
+            <span>Precipitation</span>
+            <strong id="rain">--</strong>
+        </article>
+        <article class="metric">
+            <span>Surface Pressure</span>
+            <strong id="pressure">--</strong>
+        </article>
+        <article class="metric">
+            <span>UV Index</span>
+            <strong id="uv">--</strong>
+        </article>
+    </section>
+
+    <section class="section-heading">
+        <p class="eyebrow">02 / AIR QUALITY</p>
+        <h2>Atmospheric Composition</h2>
+    </section>
+
+    <section class="grid">
+        <article class="metric">
+            <span>US AQI</span>
+            <strong id="aqi">--</strong>
+            <small id="aqiLabel">Waiting for data</small>
+        </article>
+        <article class="metric">
+            <span>PM 2.5</span>
+            <strong id="pm25">--</strong>
+        </article>
+        <article class="metric">
+            <span>PM 10</span>
+            <strong id="pm10">--</strong>
+        </article>
+        <article class="metric">
+            <span>Ozone</span>
+            <strong id="ozone">--</strong>
+        </article>
+    </section>
+
+    <section class="section-heading">
+        <p class="eyebrow">03 / FORECAST</p>
+        <h2>Seven-Day Weather Forecast</h2>
+    </section>
+    <section id="forecast" class="forecast-grid">
+        <p>Choose a location to load the forecast.</p>
+    </section>
+
+    <section class="section-heading">
+        <p class="eyebrow">04 / TECTONIC ACTIVITY</p>
+        <h2>Seismic Intelligence</h2>
+        <p>Earthquake events reported by the USGS during the past 24 hours.</p>
+    </section>
+
+    <section class="seismic-summary grid">
+        <article class="metric">
+            <span>Recorded Events</span>
+            <strong id="earthquakeCount">--</strong>
+        </article>
+        <article class="metric">
+            <span>Largest Magnitude</span>
+            <strong id="largestMagnitude">--</strong>
+        </article>
+        <article class="metric">
+            <span>Latest Event</span>
+            <strong id="latestEarthquake">--</strong>
+        </article>
+    </section>
+
+    <section class="panel">
+        <div class="section-title-row">
+            <h3>Global Earthquake Map</h3>
+            <button onclick="loadEarthquakes()">Refresh Events</button>
+        </div>
+        <div id="earthquakeMap"></div>
+        <p class="map-note">Map markers represent reported earthquake epicentres.
+        Select a marker for event details.</p>
+    </section>
+
+    <section class="panel">
+        <div class="section-title-row">
+            <h3>Recent Earthquake Events</h3>
+            <span id="earthquakeUpdated">Waiting for data</span>
+        </div>
+        <div id="earthquakeList" class="earthquake-list">
+            Loading earthquake information...
+        </div>
+    </section>
+
+    <section class="section-heading">
+        <p class="eyebrow">05 / SEISMIC SCIENCE</p>
+        <h2>Understanding Seismic Waves</h2>
+        <p>Earthquake energy travels through the Earth in different types of waves.</p>
+    </section>
+
+    <section class="wave-grid">
+        <article class="wave-card">
+            <div class="wave-symbol">P</div>
+            <h3>Primary Waves</h3>
+            <p class="wave-type">Compressional / Longitudinal</p>
+            <p>P-waves are the fastest seismic body waves. They move particles
+            back and forth in the direction the wave travels and can pass
+            through solids, liquids and gases.</p>
+        </article>
+
+        <article class="wave-card">
+            <div class="wave-symbol">S</div>
+            <h3>Secondary Waves</h3>
+            <p class="wave-type">Shear / Transverse</p>
+            <p>S-waves arrive after P-waves. They move particles perpendicular
+            to the direction of travel and pass through solids, but not
+            through liquids.</p>
+        </article>
+
+        <article class="wave-card">
+            <div class="wave-symbol">L</div>
+            <h3>Surface Waves</h3>
+            <p class="wave-type">Near Earth's surface</p>
+            <p>Surface waves travel along or near the Earth's surface.
+            They are generally slower than body waves and can produce
+            strong ground motion.</p>
+        </article>
+    </section>
+
+    <section class="panel">
+        <h3>How Seismic Waves Travel</h3>
+        <div class="wave-diagram">
+            <div class="earth-layer crust">EARTH'S SURFACE</div>
+            <div class="earth-layer mantle">MANTLE</div>
+            <div class="earth-layer core">CORE</div>
+        </div>
+        <p class="map-note">P-waves travel through solids and liquids.
+        S-waves cannot travel through the liquid outer core.
+        Surface waves travel near the surface.</p>
+    </section>
+
+    <section class="panel system-info">
+        <h3>System Information</h3>
+        <p>Location: <span id="locationName">Not selected</span></p>
+        <p>Coordinates: <span id="coordinates">--</span></p>
+        <p>Timezone: <span id="timezone">--</span></p>
+        <p>Climate data retrieved: <span id="lastUpdated">--</span></p>
+        <p>Climate providers: <span id="sourceInfo">Open-Meteo</span></p>
+        <p>Earthquake provider: USGS Earthquake Hazards Program</p>
+    </section>
+</main>
+
+<footer>
+    <p>CLIMATRON | Global Climate & Seismic Intelligence</p>
+    <p>Data providers: Open-Meteo, USGS and OpenStreetMap contributors.</p>
+    <p>For information and education. Not an emergency warning service.</p>
+</footer>
+</body>
+</html>

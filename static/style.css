@@ -1,0 +1,443 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #07111f;
+    --panel: #101e31;
+    --panel-light: #172941;
+    --cyan: #35d9ed;
+    --blue: #398cff;
+    --text: #eaf5ff;
+    --muted: #91a7bf;
+    --border: rgba(89, 180, 220, 0.2);
+}
+
+body {
+    background: radial-gradient(ellipse at top, #142c47, var(--background) 65%);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    border-bottom: 1px solid var(--border);
+    background: rgba(5, 15, 28, 0.9);
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.brand span, .hero h1 span {
+    color: var(--cyan);
+}
+
+.status {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.status-dot {
+    display: inline-block;
+    height: 8px;
+    width: 8px;
+    background: #35df91;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.container {
+    width: 86%;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.hero {
+    padding: 65px 0 45px;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 6vw, 65px);
+    margin-bottom: 15px;
+}
+
+.hero p:last-child {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.panel, .metric, .wave-card {
+    background: linear-gradient(145deg, var(--panel-light), var(--panel));
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 22px;
+}
+
+.panel {
+    margin-bottom: 35px;
+}
+
+.panel h2, .panel h3 {
+    margin-bottom: 18px;
+}
+
+.search-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input {
+    flex: 1;
+    min-width: 180px;
+    background: #071525;
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 8px;
+    padding: 13px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--cyan);
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    background: var(--cyan);
+    color: #061522;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(1.12);
+}
+
+button.secondary {
+    background: #28415e;
+    color: white;
+}
+
+#selectedLocation {
+    margin-top: 16px;
+    color: var(--muted);
+}
+
+.error {
+    color: #ff8585;
+    margin-top: 12px;
+}
+
+.search-results {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.location-result {
+    text-align: left;
+    background: #203650;
+    color: white;
+    line-height: 1.5;
+}
+
+.section-heading {
+    margin: 48px 0 20px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.metric {
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 13px;
+}
+
+.metric span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.metric strong {
+    color: var(--cyan);
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+.metric small {
+    color: var(--muted);
+}
+
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+}
+
+.forecast-card {
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 8px;
+    line-height: 1.9;
+}
+
+.forecast-card strong {
+    color: var(--cyan);
+}
+
+.section-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.section-title-row h3 {
+    margin: 0;
+}
+
+#earthquakeMap {
+    height: 440px;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.map-note {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 13px;
+}
+
+#earthquakeUpdated {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.earthquake-list {
+    display: grid;
+    gap: 12px;
+}
+
+.earthquake-item {
+    background: #0a192a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: 85px 1fr;
+    gap: 15px;
+    align-items: center;
+}
+
+.magnitude {
+    color: var(--cyan);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.earthquake-details {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.earthquake-details strong {
+    color: var(--text);
+    font-size: 15px;
+}
+
+.earthquake-details a {
+    color: var(--cyan);
+}
+
+.wave-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.wave-symbol {
+    height: 55px;
+    width: 55px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--cyan);
+    border-radius: 50%;
+    color: var(--cyan);
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.wave-card h3 {
+    margin-bottom: 9px;
+}
+
+.wave-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.wave-card .wave-type {
+    color: var(--cyan);
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+.wave-diagram {
+    min-height: 210px;
+    background: #081626;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.earth-layer {
+    padding: 18px;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.crust {
+    background: #286c75;
+}
+
+.mantle {
+    background: #8c572f;
+}
+
+.core {
+    background: #a94338;
+    width: 65%;
+    margin: auto;
+}
+
+.system-info {
+    margin-top: 45px;
+    line-height: 2;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.system-info h3 {
+    color: var(--text);
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+}
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .forecast-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .wave-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    .container {
+        width: 92%;
+    }
+
+    .topbar {
+        padding: 18px 4%;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .status {
+        font-size: 9px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .forecast-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .search-row {
+        flex-direction: column;
+    }
+
+    .search-row button {
+        width: 100%;
+    }
+
+    #earthquakeMap {
+        height: 330px;
+    }
+
+    .earthquake-item {
+        grid-template-columns: 65px 1fr;
+    }
+}
